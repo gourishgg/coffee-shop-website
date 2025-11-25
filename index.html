@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2510990001</title>
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-color: #4a3b32; /* Coffee Brown */
+            --secondary-color: #d4a373; /* Latte Gold */
+            --accent-color: #e6ccb2; /* Cream */
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --bg-light: #fdfbf7;
+        }
+
+        /* --- GLOBAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- ABOUT SECTION (Flexbox) --- */
+        .about {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .about-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* --- MENU SECTION (CSS Grid) --- */
+        .menu {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .menu-item h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .price {
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .contact p {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #2b221d;
+            color: #888;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* --- MEDIA QUERIES (Responsiveness) --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simple hiding for mobile for this basic static project */
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Brew & Bean</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Experience the Perfect Brew</h1>
+            <p>Artisan roasted coffee beans, brewed to perfection in the heart of the city.</p>
+            <a href="#menu" class="btn">View Our Menu</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-row">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e7385a861?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Coffee Cup">
+                </div>
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2023, Brew & Bean started with a simple mission: to serve high-quality, ethically sourced coffee in a warm, welcoming environment. We roast our own beans in small batches to ensure maximum freshness and flavor profile.</p>
+                    <br>
+                    <p>Whether you need a morning pick-me-up or a place to relax in the afternoon, our baristas are dedicated to crafting the perfect cup just for you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Our Favorites</h2>
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item">
+                    <span class="menu-icon">☕</span>
+                    <h3>Classic Espresso</h3>
+                    <p>Rich, bold, and intense. The foundation of all our drinks.</p>
+                    <span class="price">$3.50</span>
+                </div>
+                <!-- Item 2 -->
+                <div class="menu-item">
+                    <span class="menu-icon">🥛</span>
+                    <h3>Hazelnut Latte</h3>
+                    <p>Espresso with steamed milk and roasted hazelnut syrup.</p>
+                    <span class="price">$5.00</span>
+                </div>
+                <!-- Item 3 -->
+                <div class="menu-item">
+                    <span class="menu-icon">❄️</span>
+                    <h3>Cold Brew</h3>
+                    <p>Steeped for 24 hours for a smooth, sweet flavor profile.</p>
+                    <span class="price">$4.50</span>
+                </div>
+                <!-- Item 4 -->
+                <div class="menu-item">
+                    <span class="menu-icon">🥐</span>
+                    <h3>Fresh Pastries</h3>
+                    <p>Croissants, muffins, and cookies baked fresh every morning.</p>
+                    <span class="price">$3.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Visit Us</h2>
+            <p>123 Coffee Street, Web City, Internet 54321</p>
+            <p>Open Daily: 7:00 AM - 8:00 PM</p>
+            <br>
+            <a href="mailto:info@brewandbean.com" class="btn" style="background-color: white; color: var(--primary-color);">Email Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Brew & Bean gourish kapoor. Designed for IWT Project.</p>
+    </footer>
+
+</body>
+</html>
